@@ -44,12 +44,14 @@
     ['Administrativo', 'adm', ['Servidor público', 'Concurso público', 'Licitação', 'Consultoria']],
     ['Empresarial', 'emp', ['Estruturação societária', 'Registro de marca', 'Solução de conflitos', 'Planejamento']]
   ];
+  const slug = {"Tributário": "tributario", "Previdenciário": "previdenciario", "Cível": "civel", "Família e Sucessões": "familia-e-sucessoes", "Administrativo": "administrativo", "Empresarial": "empresarial"};
   const box = document.getElementById('areas');
   if (box) box.innerHTML = areas.map(([t, k, l]) => `
     <div class="area">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg></div>
       <h3>${t}</h3>
       <ul>${l.map(x => `<li>${x}</li>`).join('')}</ul>
+      <a class="saiba" href="areas/${slug[t]}.html">Saiba mais →</a>
     </div>`).join('');
 
   const sel = document.getElementById('assunto');
@@ -90,3 +92,12 @@
     form.reset();
   });
 }
+
+// Entrada suave das seções ao rolar
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const els = document.querySelectorAll('section .wrap > *, .post, .area');
+  document.documentElement.classList.add('js-reveal');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  els.forEach(el => io.observe(el));
+})();
