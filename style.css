@@ -292,3 +292,17 @@ section.alt{background:var(--soft)}
  .wa-bar svg{width:22px;height:22px}
  body{padding-bottom:54px}
 }
+
+/* ===== Melhorias da pesquisa de referências (dez/2026) ===== */
+/* fotos em um só tom de azul-marinho */
+.slide .ph,.post .capa:not(.tipo){background-color:#2f4362;background-blend-mode:luminosity;filter:brightness(.88)}
+.slide .tag{font-family:var(--caps);font-size:13px;letter-spacing:.1em;color:var(--silver);margin-bottom:12px}
+.partilha{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:14px;font-size:15px;color:#c9d0da}
+.partilha a,.partilha button{display:inline-flex;align-items:center;min-height:44px;padding:0;background:none;border:0;font:inherit;color:#fff;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.partilha a:focus-visible,.partilha button:focus-visible{outline:2px solid var(--silver);outline-offset:3px}
+.golpe{background:var(--soft);border-top:1px solid var(--line);padding:18px 0;font-size:15.5px}
+.golpe .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 24px}
+.golpe p{margin:0;flex:1 1 420px}
+.golpe a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--navy)}
+@media(max-width:600px){.golpe p{flex-basis:100%}}
+.post .meta span:last-child{white-space:nowrap}

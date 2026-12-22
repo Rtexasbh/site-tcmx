@@ -14,6 +14,19 @@
   const ano = document.getElementById('ano');
   if (ano) ano.textContent = new Date().getFullYear();
 
+  // Compartilhar boletins e artigos
+  const pagina = document.querySelector('link[rel=canonical]')?.href || location.href.split('#')[0];
+  document.querySelectorAll('[data-share=wa]').forEach(a => {
+    a.href = `https://wa.me/?text=${encodeURIComponent(document.querySelector('h1').textContent + '\n' + pagina)}`;
+    a.target = '_blank';
+    a.rel = 'noopener';
+  });
+  document.querySelectorAll('[data-share=copiar]').forEach(b => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(pagina); b.textContent = 'Link copiado'; }
+    catch { b.textContent = 'Não foi possível copiar'; }
+    setTimeout(() => b.textContent = 'Copiar link', 2500);
+  }));
+
   // Menu no celular
   const menu = document.getElementById('menu'), nav = document.getElementById('nav');
   if (menu) {
